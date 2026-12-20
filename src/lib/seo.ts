@@ -5,13 +5,19 @@ export function absoluteUrl(path: string, site: URL | undefined): string {
 }
 
 export const SITE_NAME = "Ranjan Srinivas";
-const SITE_URL = "https://ranjan.dev";
+const DEFAULT_IMAGE = "/og.png";
 
 export function pageTitle(title: string): string {
   return title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 }
 
-const author = { "@type": "Person", name: SITE_NAME, url: SITE_URL } as const;
+const author = (siteUrl: string) =>
+  ({ "@type": "Person", name: SITE_NAME, url: siteUrl }) as const;
+
+/** The post's own share image if it has one, else the default, as an absolute URL. */
+export function postImage(image: string | undefined, site: URL | undefined): string {
+  return absoluteUrl(image ?? DEFAULT_IMAGE, site);
+}
 
 export function articleJsonLd(post: {
   title: string;
@@ -19,6 +25,7 @@ export function articleJsonLd(post: {
   date: Date;
   url: string;
   image: string;
+  siteUrl: string;
 }) {
   return {
     "@context": "https://schema.org",
@@ -28,7 +35,7 @@ export function articleJsonLd(post: {
     datePublished: post.date.toISOString().slice(0, 10),
     image: post.image,
     mainEntityOfPage: post.url,
-    author,
+    author: author(post.siteUrl),
   } as const;
 }
 
@@ -38,7 +45,7 @@ export function websiteJsonLd(url: string) {
     "@type": "WebSite",
     name: SITE_NAME,
     url,
-    author,
+    author: author(url),
   } as const;
 }
 

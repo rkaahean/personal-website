@@ -3,6 +3,7 @@ import {
   absoluteUrl,
   articleJsonLd,
   pageTitle,
+  postImage,
   serializeJsonLd,
   websiteJsonLd,
 } from "./seo";
@@ -44,6 +45,19 @@ describe("articleJsonLd", () => {
     date: new Date("2023-12-28T00:00:00.000Z"),
     url: "https://ranjan.dev/blog/sync_or_swim/",
     image: "https://ranjan.dev/og.png",
+    siteUrl: "https://ranjan.dev",
+  });
+
+  it("takes the author url from the site url, not a constant", () => {
+    const other = articleJsonLd({
+      title: "t",
+      description: "d",
+      date: new Date("2024-01-01"),
+      url: "https://example.org/blog/t/",
+      image: "https://example.org/og.png",
+      siteUrl: "https://example.org",
+    });
+    expect(other.author.url).toBe("https://example.org");
   });
 
   it("describes a BlogPosting", () => {
@@ -70,5 +84,25 @@ describe("serializeJsonLd", () => {
     const out = serializeJsonLd({ headline: "</script><b>x" });
     expect(out).not.toContain("</script>");
     expect(JSON.parse(out).headline).toBe("</script><b>x");
+  });
+});
+
+describe("postImage", () => {
+  const site = new URL("https://ranjan.dev");
+
+  it("falls back to the default share image", () => {
+    expect(postImage(undefined, site)).toBe("https://ranjan.dev/og.png");
+  });
+
+  it("uses a post's own image, resolved against the site", () => {
+    expect(postImage("/images/homelab.png", site)).toBe(
+      "https://ranjan.dev/images/homelab.png"
+    );
+  });
+
+  it("keeps absolute image URLs", () => {
+    expect(postImage("https://cdn.example.com/x.png", site)).toBe(
+      "https://cdn.example.com/x.png"
+    );
   });
 });
