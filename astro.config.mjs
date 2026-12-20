@@ -13,7 +13,11 @@ export default defineConfig({
   site: "https://ranjan.dev",
   integrations: [
     astroExpressiveCode({
-      themes: ["solarized-light"],
+      themes: ["github-dark-dimmed"],
+      styleOverrides: {
+        borderRadius: "0.5rem",
+        codeFontSize: "0.875rem",
+      },
     }),
     react(),
     mdx(),
@@ -21,7 +25,6 @@ export default defineConfig({
   ],
   vite: { plugins: [tailwindcss()] },
   markdown: {
-    shikiConfig: { theme: "dracula" },
     remarkPlugins: [remarkReadingTime],
     rehypePlugins: [
       rehypeHeadingIds,
