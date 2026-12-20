@@ -94,6 +94,18 @@ describe("postImage", () => {
     expect(postImage(undefined, site)).toBe("https://ranjan.dev/og.png");
   });
 
+  it("uses the supplied fallback (e.g. a generated card) before the default", () => {
+    expect(postImage(undefined, site, "/og/blog/a.png")).toBe(
+      "https://ranjan.dev/og/blog/a.png"
+    );
+  });
+
+  it("prefers the post's own image over the fallback", () => {
+    expect(postImage("/mine.png", site, "/og/blog/a.png")).toBe(
+      "https://ranjan.dev/mine.png"
+    );
+  });
+
   it("uses a post's own image, resolved against the site", () => {
     expect(postImage("/images/homelab.png", site)).toBe(
       "https://ranjan.dev/images/homelab.png"

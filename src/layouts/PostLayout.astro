@@ -3,6 +3,7 @@ import Footer from "@/components/blogs/Footer";
 import { Link } from "@/components/blogs/Link";
 import { mdxComponents } from "@/components/blogs/mdx-components";
 import Navbar from "@/components/blogs/Navbar";
+import { ogImagePath } from "@/lib/og";
 import { formatPostDate, postHref } from "@/lib/posts";
 import { articleJsonLd, postImage } from "@/lib/seo";
 import { buildToc } from "@/lib/toc";
@@ -21,7 +22,11 @@ const { post, collection, related } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const toc = buildToc(headings);
 
-const image = postImage(post.data.image, Astro.site);
+const image = postImage(
+  post.data.image,
+  Astro.site,
+  ogImagePath(collection, post.id)
+);
 
 const jsonLd =
   collection === "blog"

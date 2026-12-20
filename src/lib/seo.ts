@@ -15,8 +15,12 @@ const author = (siteUrl: string) =>
   ({ "@type": "Person", name: SITE_NAME, url: siteUrl }) as const;
 
 /** The post's own share image if it has one, else the default, as an absolute URL. */
-export function postImage(image: string | undefined, site: URL | undefined): string {
-  return absoluteUrl(image ?? DEFAULT_IMAGE, site);
+export function postImage(
+  image: string | undefined,
+  site: URL | undefined,
+  fallback: string = DEFAULT_IMAGE
+): string {
+  return absoluteUrl(image ?? fallback, site);
 }
 
 export function articleJsonLd(post: {
