@@ -7,7 +7,11 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
@@ -27,7 +31,6 @@
     "caniuse-lite": "^1.0.30001835",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "dayjs": "^1.11.23",
     "lucide-react": "^1.94.0",
     "mdast-util-to-string": "^4.0.0",
     "react": "^19.3.1",
