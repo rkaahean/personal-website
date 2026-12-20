@@ -29,6 +29,12 @@ export default function Navbar() {
           <Icon className="h-6 w-6" />
         </a>
       ))}
+      <a
+        href="/rss.xml"
+        className="rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
+      >
+        RSS
+      </a>
     </nav>
   );
 }

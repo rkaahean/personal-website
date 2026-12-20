@@ -55,3 +55,17 @@ export function pickRelated<T extends { id: string }>(
 export function postHref(collection: "blog" | "note", id: string): string {
   return `/${collection}/${id}`;
 }
+
+type Feedable = {
+  id: string;
+  data: { title: string; description: string; date: Date };
+};
+
+export function toRssItems(collection: "blog" | "note", posts: readonly Feedable[]) {
+  return posts.map((p) => ({
+    title: p.data.title,
+    description: p.data.description,
+    pubDate: p.data.date,
+    link: postHref(collection, p.id),
+  }));
+}

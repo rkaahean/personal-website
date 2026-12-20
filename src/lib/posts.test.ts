@@ -6,6 +6,7 @@ import {
   postHref,
   postDateSchema,
   sortByDateDesc,
+  toRssItems,
 } from "./posts";
 
 const post = (id: string, date: string, data: object = {}) => ({
@@ -102,5 +103,21 @@ describe("postHref", () => {
   it("builds absolute paths", () => {
     expect(postHref("blog", "sync_or_swim")).toBe("/blog/sync_or_swim");
     expect(postHref("note", "ai_trap")).toBe("/note/ai_trap");
+  });
+});
+
+describe("toRssItems", () => {
+  it("maps posts to feed items with absolute-path links", () => {
+    const items = toRssItems("blog", [
+      { id: "a", data: { title: "A", description: "about a", date: new Date("2024-01-14") } },
+    ]);
+    expect(items).toEqual([
+      {
+        title: "A",
+        description: "about a",
+        pubDate: new Date("2024-01-14"),
+        link: "/blog/a",
+      },
+    ]);
   });
 });
