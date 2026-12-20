@@ -1,8 +1,8 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { postHref } from "@/lib/posts";
 import { Date } from "./blogs/Date";
 import { Link } from "./blogs/Link";
-
 
 type Props = {
   post: CollectionEntry<"blog">;
@@ -16,11 +16,7 @@ const {
 } = Astro.props;
 ---
 
-<article class="flex justify-between">
-  <>
-    <Link href={`/blog/${id}`}>
-      <span>{title}</span>
-    </Link>
-    <Date date={date} />
-  </>
+<article class="flex items-baseline justify-between gap-4">
+  <Link href={postHref("blog", id)}>{title}</Link>
+  <Date date={date} />
 </article>

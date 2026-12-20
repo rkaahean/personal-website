@@ -1,6 +1,9 @@
 ---
-import "@fontsource/inter";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/700.css";
 import { SEO } from "astro-seo";
+import "../globals.css";
 
 interface Props {
   title: string;
@@ -9,17 +12,19 @@ interface Props {
   article?: boolean;
 }
 
-const { 
-  title, 
+const {
+  title,
   description = "Ranjan's Internet Home",
   image = "/favicon.png",
-  article = false 
+  article = false,
 } = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SEO
       title={title}
       description={description}
@@ -43,8 +48,6 @@ const {
       defer
       src="https://umami-production-3192.up.railway.app/script.js"
       data-website-id="6c80e2ad-0804-4a50-9b48-d9954ec7bc3c"></script>
-    <meta name="viewport" content="width=device-width" />
-    <meta charset="utf-8" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="generator" content={Astro.generator} />
   </head>
@@ -52,33 +55,3 @@ const {
     <slot />
   </body>
 </html>
-<style is:global>
-  @reference "../globals.css";
-
-  html {
-    background-size: 224px;
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      #232225 1px,
-      transparent 0
-    );
-    background-size: 40px 40px;
-
-    @apply bg-stone-900;
-  }
-
-  body {
-    @apply text-stone-300;
-    font-family: "Inter";
-  }
-
-  /* Inline code styling */
-  :not(pre) > code {
-    color: #152210 !important;
-    background-color: #FFF8EC !important;
-    padding: 0.0625rem 0.125rem !important;
-    border-radius: 0.25rem !important;
-    font-size: 0.875rem !important;
-  }
-
-</style>

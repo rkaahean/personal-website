@@ -12,7 +12,8 @@ export function Link({
     <a
       href={href}
       className={twMerge(
-        " font-medium underline underline-offset-4 text-sm 2xl:text-xl",
+        "rounded-sm font-medium underline underline-offset-4",
+        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne",
         BASE_TEXT_COLOR
       )}
     >

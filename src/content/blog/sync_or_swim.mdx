@@ -1,6 +1,6 @@
 ---
 title: "Sync or Swim"
-date: "12/28/2023"
+date: "2023-12-28"
 description: "Demystifying concurrency in Rust"
 ---
 
@@ -11,7 +11,6 @@ description: "Demystifying concurrency in Rust"
 In programming, whenever we want to speed up things, there are a bunch of techniques we can use. However, there is a whole
 bunch of terminlogy associated, and it drives me crazy remebering their nuances.
 
-<br />
 So here's a blog post, mostly to remind myself.
 
 ## Keywords
@@ -63,7 +62,6 @@ This is the simplest form. We just add numbers in one thread, one by one. No con
         println!("Took: {:.2?}", elapsed);
     }
 ```
-<br/>
 For loop, run add a million times, and calculate duration. This takes about 4-8ms.
 
 ### Single Threaded - Asynchronous
@@ -89,7 +87,6 @@ For loop, run add a million times, and calculate duration. This takes about 4-8m
     }
 ```
 
-<br/>
 Instead of adding one-by-one, add asynchronously.
 
 - Firstly, we create a modified version of `add`, `add_async`, which is just the former with an `async` tag. We also make the runner async.
@@ -132,7 +129,6 @@ Okay, what if we split the 1M adds into multiple threads? The adds are still exe
     }
 ```
 
-<br/>
 - Split the addition into 4 threads. This means each thread will add 250_000 times.
 - Create a new thread using the thread::spawn syntax. Use the `move` keyword to force the closure to take ownership of the `tasks_per_thread` variable.
 - Modify the `runner` to take in an argument to specify the number of `add`s.
@@ -173,7 +169,6 @@ Now, not only do we create multiple threads, but we also make the `add`s async.
         println!("Took: {:.2?}", elapsed);
     }
 ```
-<br/>
 
 The difference here is that each thread is blocked until `runner` runs to completion. This runs in ~160ms.
 
@@ -181,7 +176,6 @@ The difference here is that each thread is blocked until `runner` runs to comple
 
 Asynchronous usage does more harm than good here.
 
-<br />
 Adding numbers is not I/O bound. I/O bound operations tend to take longer, making context switching useful. Scraping data from multiple websites is a good candidate.
 
 If you keep switching between tasks that do not take as long, then asynchronous usage just adds extra overhead.

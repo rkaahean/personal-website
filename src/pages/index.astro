@@ -1,7 +1,6 @@
 ---
 import { getProjects } from '@/lib/projects';
 import Navbar from '../components/blogs/Navbar';
-import '../globals.css';
 import Layout from '../layouts/Layout.astro';
 
 import BlogRow from '@/components/BlogRow.astro';
@@ -9,7 +8,6 @@ import { Link } from '@/components/blogs/Link';
 import { BaseText, Heading1 } from '@/components/blogs/Text';
 import NoteRow from '@/components/NoteRow.astro';
 import { getBlogs, getNotes } from '@/lib/utils';
-import { twMerge } from 'tailwind-merge';
 import Project from '../components/Projects.astro';
 
 const projects = await getProjects(6);
@@ -18,12 +16,10 @@ const notes = await getNotes();
 ---
 
 <Layout title="Ranjan Srinivas - Home">
-	<main
-		class={twMerge('flex flex-col h-screen w-screen items-center px-5 sm:px-0')}
-	>
+	<main class="flex min-h-dvh w-full flex-col items-center">
 		<Navbar />
 
-		<div class="w-full sm:w-2/5 flex flex-col flex-grow gap-4 lg:gap-8">
+		<div class="flex w-full max-w-2xl flex-grow flex-col gap-6 px-5 pb-8 lg:gap-8">
 			<div>
 				<Heading1>Ranjan Srinivas</Heading1>
 				<BaseText>
@@ -48,14 +44,14 @@ const notes = await getNotes();
 			<div>
 				<Heading1>Blogs</Heading1>
 
-				<div class="flex flex-col gap-1">
+				<div class="flex flex-col gap-2">
 					{blogs.map((post) => <BlogRow {post} />)}
 				</div>
 			</div>
 
 			<div>
 				<Heading1>Notes</Heading1>
-				<div class="flex flex-col gap-1">
+				<div class="flex flex-col gap-2">
 					{notes.map((post) => <NoteRow {post} />)}
 				</div>
 			</div>

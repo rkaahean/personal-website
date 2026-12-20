@@ -1,13 +1,14 @@
 import { twMerge } from "tailwind-merge";
-import { BASE_TEXT_COLOR, HEADER_COLOR } from "./colors";
+import { BASE_TEXT_COLOR, BODY_TEXT, HEADER_COLOR } from "./colors";
 
-export function Heading1({ children }: { children: React.ReactNode }) {
+type Props = { children?: React.ReactNode };
+
+export function Heading1({ children }: Props) {
   return (
     <h1
       className={twMerge(
-        "text-base tracking-tighter lg:text-2xl",
-        HEADER_COLOR,
-        "font-bold"
+        "text-xl font-bold tracking-tight lg:text-2xl",
+        HEADER_COLOR
       )}
     >
       {children}
@@ -15,26 +16,13 @@ export function Heading1({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function BaseText({ children }: { children: React.ReactNode }) {
-  return (
-    <p
-      className={twMerge(
-        "text-sm 2xl:text-xl inline-block tracking-tight",
-        BASE_TEXT_COLOR
-      )}
-    >
-      {children}
-    </p>
-  );
-}
-
-export function Heading2({ children }: { children: React.ReactNode }) {
+export function Heading2({ children, id }: Props & { id?: string }) {
   return (
     <h2
+      id={id}
       className={twMerge(
-        "text-sm font-semibold pt-4 pb-1 2xl:text-xl",
-        HEADER_COLOR,
-        "font-bold"
+        "pt-4 text-lg font-bold tracking-tight 2xl:text-xl",
+        HEADER_COLOR
       )}
     >
       {children}
@@ -42,70 +30,62 @@ export function Heading2({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function Heading3({ children }: { children: React.ReactNode }) {
+export function Heading3({ children, id }: Props & { id?: string }) {
   return (
-    <h2
-      className={twMerge(
-        "text-sm font-semibold pt-4 2xl:text-xl",
-        HEADER_COLOR,
-        "font-bold"
-      )}
+    <h3
+      id={id}
+      className={twMerge("pt-2 font-bold 2xl:text-lg", BODY_TEXT, HEADER_COLOR)}
     >
       {children}
-    </h2>
+    </h3>
   );
 }
 
-export function BaseList({ children }: { children: React.ReactNode }) {
+export function BaseText({ children }: Props) {
+  return <p className={twMerge(BODY_TEXT, BASE_TEXT_COLOR)}>{children}</p>;
+}
+
+export function BaseList({ children }: Props) {
   return (
-    <ul
-      className={twMerge("list-disc pl-5 text-sm 2xl:text-xl", BASE_TEXT_COLOR)}
-    >
+    <ul className={twMerge("list-disc space-y-1 pl-5", BODY_TEXT, BASE_TEXT_COLOR)}>
       {children}
     </ul>
   );
 }
 
-export function Table({ children }: { children: React.ReactNode }) {
+export function NumberList({ children }: Props) {
   return (
-    <table className={twMerge("text-sm 2xl:text-xl", BASE_TEXT_COLOR)}>
-      {children}
-    </table>
-  );
-}
-
-export function TableHeading({ children }: { children: React.ReactNode }) {
-  return (
-    <th className={twMerge("text-sm pt-2 text-left 2xl:text-xl", HEADER_COLOR)}>
-      {children}
-    </th>
-  );
-}
-
-export function TableDetail({ children }: { children: React.ReactNode }) {
-  return (
-    <td className={twMerge("text-sm 2xl:text-xl max-w-0", BASE_TEXT_COLOR)}>
-      {children}
-    </td>
-  );
-}
-
-export function NumberList({ children }: { children: React.ReactNode }) {
-  return (
-    <ol
-      className={twMerge(
-        "pl-5 list-decimal text-sm 2xl:text-xl",
-        BASE_TEXT_COLOR
-      )}
-    >
+    <ol className={twMerge("list-decimal space-y-1 pl-5", BODY_TEXT, BASE_TEXT_COLOR)}>
       {children}
     </ol>
   );
 }
 
-export function TitleDescription({ children }: { children: React.ReactNode }) {
+export function Table({ children }: Props) {
   return (
-    <span className={twMerge("pt-1 text-sm 2xl:text-xl", BASE_TEXT_COLOR)}>
+    <div className="overflow-x-auto">
+      <table className={twMerge("w-full text-left", BODY_TEXT, BASE_TEXT_COLOR)}>
+        {children}
+      </table>
+    </div>
+  );
+}
+
+export function TableHeading({ children }: Props) {
+  return (
+    <th className={twMerge("py-1 pr-4 text-left font-semibold", HEADER_COLOR)}>
+      {children}
+    </th>
+  );
+}
+
+export function TableDetail({ children }: Props) {
+  return <td className="py-1 pr-4 align-top">{children}</td>;
+}
+
+export function TitleDescription({ children }: Props) {
+  return (
+    <span className={twMerge("pt-1 text-sm leading-relaxed", BASE_TEXT_COLOR)}>
       {children}
     </span>
   );

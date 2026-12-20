@@ -4,18 +4,31 @@ import {
   TwitterLogoIcon,
 } from "@radix-ui/react-icons";
 
+const links = [
+  { href: "https://www.github.com/rkaahean", label: "GitHub", Icon: GitHubLogoIcon },
+  { href: "https://x.com/rkaahean", label: "X (Twitter)", Icon: TwitterLogoIcon },
+  {
+    href: "https://www.linkedin.com/in/ranjansrinivas/",
+    label: "LinkedIn",
+    Icon: LinkedInLogoIcon,
+  },
+];
+
 export default function Navbar() {
   return (
-    <div className="flex flex-row w-screen justify-center gap-5 h-12 items-center m-4">
-      <a href="https://www.github.com/rkaahean" target="_blank">
-        <GitHubLogoIcon className="w-6 h-6" />
-      </a>
-      <a href="https://x.com/@rkaahean" target="_blank">
-        <TwitterLogoIcon className="w-6 h-6" />
-      </a>
-      <a href="https://www.linkedin.com/in/ranjansrinivas/" target="_blank">
-        <LinkedInLogoIcon className="w-6 h-6" />
-      </a>
-    </div>
+    <nav className="my-4 flex h-12 w-full items-center justify-center gap-5">
+      {links.map(({ href, label, Icon }) => (
+        <a
+          key={href}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={label}
+          className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne"
+        >
+          <Icon className="h-6 w-6" />
+        </a>
+      ))}
+    </nav>
   );
 }

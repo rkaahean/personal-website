@@ -1,27 +1,60 @@
 @import "tailwindcss";
 
-@theme {
+/* Design tokens. `static` emits every variable, used or not, so plain CSS and
+   future themes can rely on them. */
+@theme static {
   --color-olive: #152210;
   --color-ecru: #848784;
   --color-champagne: #fff8ec;
+
+  --color-page: #1c1917; /* background */
+  --color-page-grid: #232225; /* dot grid on the background */
+  --color-ink: #d6d3d1; /* default text */
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
 }
 
-/* Override inline code styling with highest specificity */
+html {
+  background-color: var(--color-page);
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    var(--color-page-grid) 1px,
+    transparent 0
+  );
+  background-size: 40px 40px;
+}
+
+body {
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+/* Inline code (fenced blocks are styled by expressive-code). */
 :not(pre) > code {
-  color: #152210 !important;
-  background-color: #fff8ec !important;
-  padding: 0.125rem 0.25rem !important;
-  border-radius: 0.25rem !important;
-  font-size: 0.875rem !important;
+  color: var(--color-olive);
+  background-color: var(--color-champagne);
+  padding: 0.0625rem 0.25rem;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
 }
 
-.mdx-content table {
-  font-size: 1rem; /* match your body text size */
+/* The "# " prefix added by rehype-autolink-headings. */
+.heading-link {
+  margin-left: -1.25em;
+  padding-right: 0.25em;
+  text-decoration: none;
+  opacity: 0;
 }
-
-.mdx-content th,
-.mdx-content td {
-  text-align: left; /* override center alignment */
-  padding: 0.25rem 0.5rem;
+h2:hover > .heading-link,
+.heading-link:focus-visible {
+  opacity: 1;
+}
+@media (hover: none) {
+  .heading-link {
+    display: none;
+  }
 }
