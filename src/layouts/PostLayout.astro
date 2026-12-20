@@ -4,6 +4,7 @@ import { Link } from "@/components/blogs/Link";
 import { mdxComponents } from "@/components/blogs/mdx-components";
 import Navbar from "@/components/blogs/Navbar";
 import { formatPostDate, postHref } from "@/lib/posts";
+import { buildToc } from "@/lib/toc";
 import { render, type CollectionEntry } from "astro:content";
 import Layout from "./Layout.astro";
 
@@ -16,7 +17,8 @@ interface Props {
 }
 
 const { post, collection, related } = Astro.props;
-const { Content, remarkPluginFrontmatter } = await render(post);
+const { Content, headings, remarkPluginFrontmatter } = await render(post);
+const toc = buildToc(headings);
 const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
 ---
 
@@ -35,6 +37,27 @@ const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
         </time>
         {readingTime && <span> · {readingTime}</span>}
       </p>
+      {
+        toc.length > 0 && (
+          <details class="rounded-lg border border-ecru/40 px-4 py-3 text-sm">
+            <summary class="cursor-pointer font-medium text-champagne">
+              Contents
+            </summary>
+            <ol class="mt-2 list-decimal space-y-1 pl-5 text-ecru">
+              {toc.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="underline underline-offset-4 hover:text-champagne"
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )
+      }
       <article class="flex min-w-0 flex-col gap-5">
         <Content components={mdxComponents} />
       </article>
