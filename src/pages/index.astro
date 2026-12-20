@@ -36,12 +36,14 @@ const notes = await getNotes();
 				</BaseText>
 			</div>
 
-			<div>
-				<Heading1>Projects</Heading1>
-				<div class="grid grid-cols-2 gap-5 md:grid-cols-3">
-					{projects.map((project) => <Project {project} />)}
+			{projects.length > 0 && (
+				<div>
+					<Heading1>Projects</Heading1>
+					<div class="grid grid-cols-2 gap-5 md:grid-cols-3">
+						{projects.map((project) => <Project {project} />)}
+					</div>
 				</div>
-			</div>
+			)}
 
 			<div>
 				<Heading1>Blogs</Heading1>
