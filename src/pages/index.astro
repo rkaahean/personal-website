@@ -1,5 +1,4 @@
 ---
-import { getProjects } from '@/lib/projects';
 import Navbar from '../components/blogs/Navbar';
 import Layout from '../layouts/Layout.astro';
 
@@ -8,9 +7,7 @@ import { Link } from '@/components/blogs/Link';
 import { BaseText, Heading1 } from '@/components/blogs/Text';
 import NoteRow from '@/components/NoteRow.astro';
 import { getBlogs, getNotes } from '@/lib/utils';
-import Project from '../components/Projects.astro';
 
-const projects = await getProjects(6);
 const blogs = await getBlogs();
 const notes = await getNotes();
 ---
@@ -31,15 +28,6 @@ const notes = await getNotes();
 					or just relax at coffee shops.
 				</BaseText>
 			</div>
-
-			{projects.length > 0 && (
-				<div>
-					<Heading1>Projects</Heading1>
-					<div class="grid grid-cols-2 gap-5 md:grid-cols-3">
-						{projects.map((project) => <Project {project} />)}
-					</div>
-				</div>
-			)}
 
 			<div>
 				<Heading1>Blogs</Heading1>

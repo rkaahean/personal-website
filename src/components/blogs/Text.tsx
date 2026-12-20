@@ -82,11 +82,3 @@ export function TableHeading({ children }: Props) {
 export function TableDetail({ children }: Props) {
   return <td className="py-1 pr-4 align-top">{children}</td>;
 }
-
-export function TitleDescription({ children }: Props) {
-  return (
-    <span className={twMerge("pt-1 text-sm leading-relaxed", BASE_TEXT_COLOR)}>
-      {children}
-    </span>
-  );
-}
