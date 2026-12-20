@@ -4,6 +4,7 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/700.css";
 import { SEO } from "astro-seo";
 import "../globals.css";
+import { absoluteUrl } from "@/lib/seo";
 
 interface Props {
   title: string;
@@ -15,9 +16,11 @@ interface Props {
 const {
   title,
   description = "Ranjan's Internet Home",
-  image = "/favicon.png",
+  image = "/og.png",
   article = false,
 } = Astro.props;
+
+const imageUrl = absoluteUrl(image, Astro.site);
 ---
 
 <!doctype html>
@@ -28,11 +31,12 @@ const {
     <SEO
       title={title}
       description={description}
+      canonical={Astro.url.href}
       openGraph={{
         basic: {
           title: title,
           type: article ? "article" : "website",
-          image: image,
+          image: imageUrl,
         },
         optional: {
           description: description,
@@ -41,7 +45,8 @@ const {
       }}
       twitter={{
         creator: "@rkaahean",
-        card: "summary",
+        card: "summary_large_image",
+        image: imageUrl,
       }}
     />
     <script
@@ -49,6 +54,7 @@ const {
       src="https://umami-production-3192.up.railway.app/script.js"
       data-website-id="6c80e2ad-0804-4a50-9b48-d9954ec7bc3c"></script>
     <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Ranjan Srinivas" href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
   </head>
