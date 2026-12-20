@@ -1,23 +1,10 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-@layer utilities {
-  .bg-olive {
-    background-color: theme("colors.olive");
-  }
-}
-
-@layer utilities {
-  .bg-champagne {
-    background-color: theme("colors.champagne");
-  }
-}
-
-@layer utilities {
-  .bg-ecru {
-    background-color: theme("colors.ecru");
-  }
+@theme {
+  --color-olive: #152210;
+  --color-ecru: #848784;
+  --color-champagne: #fff8ec;
+  --background-image-gradient-radial: radial-gradient(var(--tw-gradient-stops));
 }
 
 /* Override inline code styling with highest specificity */

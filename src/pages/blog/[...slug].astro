@@ -15,13 +15,13 @@ TableHeading,
 } from '@/components/blogs/Text';
 import Layout from '@/layouts/Layout.astro';
 import { getBlogs } from '@/lib/utils';
-import type { CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
 	const posts = await getBlogs();
 
 	return posts.map((post) => ({
-		params: { slug: post.slug },
+		params: { slug: post.id },
 		props: { post },
 	}));
 }
@@ -31,7 +31,7 @@ type Props = {
 };
 
 const { post } = Astro.props;
-const { Content } = await post.render();
+const { Content } = await render(post);
 
 const blogs = await getBlogs();
 const randomBlog = blogs.filter((blog) => blog.id !== post.id)[
@@ -66,7 +66,7 @@ const randomBlog = blogs.filter((blog) => blog.id !== post.id)[
 			</div>
 			<Footer>
 				Thanks for reading! Want to read more like this? Read <Link
-					href={randomBlog.slug}>{randomBlog.data.title}</Link
+					href={randomBlog.id}>{randomBlog.data.title}</Link
 				>
 			</Footer>
 		</div>

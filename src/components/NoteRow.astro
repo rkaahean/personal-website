@@ -10,7 +10,7 @@ type Props = {
 const {
   post: {
     data: { title, date },
-    slug,
+    id,
   },
 } = Astro.props;
 
@@ -18,7 +18,7 @@ const {
 
 <article class="flex justify-between">
   <>
-  <Link href={`/note/${slug}`}>
+  <Link href={`/note/${id}`}>
     {title}
   </Link>
   <Date date={date} />

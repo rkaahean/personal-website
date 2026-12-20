@@ -1,6 +1,6 @@
 import { rehypeHeadingIds } from "@astrojs/markdown-remark";
 import react from "@astrojs/react";
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 import astroExpressiveCode from "astro-expressive-code";
 import { defineConfig } from "astro/config";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
@@ -15,11 +15,11 @@ export default defineConfig({
     astroExpressiveCode({
       themes: ["solarized-light"],
     }),
-    tailwind(),
     react(),
     mdx(),
     sitemap(),
   ],
+  vite: { plugins: [tailwindcss()] },
   markdown: {
     shikiConfig: { theme: "dracula" },
     remarkPlugins: [remarkReadingTime],
