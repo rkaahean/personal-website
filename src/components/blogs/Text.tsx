@@ -16,6 +16,20 @@ export function Heading1({ children }: Props) {
   );
 }
 
+/** Looks like Heading1 but is an h2, for section titles on pages that already have an h1. */
+export function SectionHeading({ children }: Props) {
+  return (
+    <h2
+      className={twMerge(
+        "text-xl font-bold tracking-tight lg:text-2xl",
+        HEADER_COLOR
+      )}
+    >
+      {children}
+    </h2>
+  );
+}
+
 export function Heading2({ children, id }: Props & { id?: string }) {
   return (
     <h2

@@ -4,7 +4,8 @@ import Layout from '../layouts/Layout.astro';
 
 import BlogRow from '@/components/BlogRow.astro';
 import { Link } from '@/components/blogs/Link';
-import { BaseText, Heading1 } from '@/components/blogs/Text';
+import { BaseText, Heading1, SectionHeading } from '@/components/blogs/Text';
+import { websiteJsonLd } from '@/lib/seo';
 import NoteRow from '@/components/NoteRow.astro';
 import { getBlogs, getNotes } from '@/lib/utils';
 
@@ -12,7 +13,11 @@ const blogs = await getBlogs();
 const notes = await getNotes();
 ---
 
-<Layout title="Ranjan Srinivas - Home">
+<Layout
+	title="Ranjan Srinivas | Software Engineer in London"
+	description="Software engineer in London. Blog and notes on Python, Rust, homelabs and building things."
+	jsonLd={websiteJsonLd(Astro.site?.href ?? 'https://ranjan.dev/')}
+>
 	<main class="flex min-h-dvh w-full flex-col items-center">
 		<Navbar />
 
@@ -30,7 +35,7 @@ const notes = await getNotes();
 			</div>
 
 			<div>
-				<Heading1>Blogs</Heading1>
+				<SectionHeading>Blogs</SectionHeading>
 
 				<div class="flex flex-col gap-2">
 					{blogs.map((post) => <BlogRow {post} />)}
@@ -38,7 +43,7 @@ const notes = await getNotes();
 			</div>
 
 			<div>
-				<Heading1>Notes</Heading1>
+				<SectionHeading>Notes</SectionHeading>
 				<div class="flex flex-col gap-2">
 					{notes.map((post) => <NoteRow {post} />)}
 				</div>

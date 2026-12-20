@@ -4,6 +4,7 @@ import { Link } from "@/components/blogs/Link";
 import { mdxComponents } from "@/components/blogs/mdx-components";
 import Navbar from "@/components/blogs/Navbar";
 import { formatPostDate, postHref } from "@/lib/posts";
+import { absoluteUrl, articleJsonLd } from "@/lib/seo";
 import { buildToc } from "@/lib/toc";
 import { render, type CollectionEntry } from "astro:content";
 import Layout from "./Layout.astro";
@@ -19,6 +20,17 @@ interface Props {
 const { post, collection, related } = Astro.props;
 const { Content, headings, remarkPluginFrontmatter } = await render(post);
 const toc = buildToc(headings);
+
+const jsonLd =
+  collection === "blog"
+    ? articleJsonLd({
+        title: post.data.title,
+        description: post.data.description,
+        date: post.data.date,
+        url: Astro.url.href,
+        image: absoluteUrl("/og.png", Astro.site),
+      })
+    : undefined;
 const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
 ---
 
@@ -26,6 +38,8 @@ const readingTime: string | undefined = remarkPluginFrontmatter.readingTime;
   title={post.data.title}
   description={post.data.description}
   article={collection === "blog"}
+  publishedTime={post.data.date}
+  jsonLd={jsonLd}
 >
   <main class="flex min-h-dvh w-full flex-col items-center">
     <Navbar />

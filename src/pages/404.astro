@@ -1,0 +1,17 @@
+---
+import Navbar from "@/components/blogs/Navbar";
+import { Link } from "@/components/blogs/Link";
+import { BaseText, Heading1 } from "@/components/blogs/Text";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title="Page not found" noindex>
+  <main class="flex min-h-dvh w-full flex-col items-center">
+    <Navbar />
+    <div class="flex w-full max-w-2xl flex-col gap-5 px-5 pb-8">
+      <Heading1>Page not found</Heading1>
+      <BaseText>That page doesn't exist (or it moved).</BaseText>
+      <Link href="/">← back home</Link>
+    </div>
+  </main>
+</Layout>

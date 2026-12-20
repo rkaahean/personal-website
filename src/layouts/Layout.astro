@@ -4,13 +4,16 @@ import "@fontsource/inter/500.css";
 import "@fontsource/inter/700.css";
 import { SEO } from "astro-seo";
 import "../globals.css";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, pageTitle, serializeJsonLd } from "@/lib/seo";
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
   article?: boolean;
+  publishedTime?: Date;
+  jsonLd?: object;
+  noindex?: boolean;
 }
 
 const {
@@ -18,6 +21,9 @@ const {
   description = "Ranjan's Internet Home",
   image = "/og.png",
   article = false,
+  publishedTime,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
 
 const imageUrl = absoluteUrl(image, Astro.site);
@@ -29,7 +35,8 @@ const imageUrl = absoluteUrl(image, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <SEO
-      title={title}
+      title={pageTitle(title)}
+      noindex={noindex}
       description={description}
       canonical={Astro.url.href}
       openGraph={{
@@ -40,8 +47,11 @@ const imageUrl = absoluteUrl(image, Astro.site);
         },
         optional: {
           description: description,
-          siteName: "Ranjan's Website",
+          siteName: "Ranjan Srinivas",
         },
+        article: publishedTime
+          ? { publishedTime: publishedTime.toISOString() }
+          : undefined,
       }}
       twitter={{
         creator: "@rkaahean",
@@ -57,6 +67,7 @@ const imageUrl = absoluteUrl(image, Astro.site);
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Ranjan Srinivas" href="/rss.xml" />
     <meta name="generator" content={Astro.generator} />
+    {jsonLd && <script type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
   </head>
   <body>
     <slot />
